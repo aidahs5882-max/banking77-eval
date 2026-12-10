@@ -1,0 +1,21 @@
+text,true_label,pred_label,confidence
+The refund isn't showing up on my account.,Refund_not_showing_up,Refund_not_showing_up,0.648663
+Could you please activate my card,activate_my_card,activate_my_card,0.730606
+how old do i need to be to get an account for myself,age_limit,age_limit,0.809360
+Is the top up feature available on the Apple Watch?,apple_pay_or_google_pay,apple_pay_or_google_pay,0.296656
+Do all ATMs take this card?,atm_support,atm_support,0.389144
+"When traveling, can I auto top-up my card at certain times?",automatic_top_up,automatic_top_up,0.724251
+I made a transfer a few hours ago from a UK banking account.  I do not yet see the transfer.  Please check on this for me.,balance_not_updated_after_bank_transfer,balance_not_updated_after_bank_transfer,0.373695
+I tried making an update to my balance using cheque just yesterday but it doesn't appear to have worked. Should this not be a faster process? I need you to please check over my account because something has went wrong.,balance_not_updated_after_cheque_or_cash_deposit,balance_not_updated_after_cheque_or_cash_deposit,0.260084
+I've tried numerous times to submit a transfer of funds. Why isn't it going through?,beneficiary_not_allowed,failed_transfer,0.131339
+I made a transaction this morning and would like to revert it.,cancel_transfer,cancel_transfer,0.521533
+Am I able to order a new card and have it sent to me in China?,card_about_to_expire,card_about_to_expire,0.468199
+Will my card be accepted all over the world?,card_acceptance,card_acceptance,0.077447
+How do I locate my card?,card_arrival,card_linking,0.073233
+I need my card now!,card_delivery_estimate,card_delivery_estimate,0.180834
+Why won't my card show up on the app?,card_linking,card_linking,0.157796
+I've tried my card a bunch of times and it never worked.,card_not_working,declined_card_payment,0.064382
+I payed with a card and was charged an extra fee,card_payment_fee_charged,card_payment_fee_charged,0.624170
+I have a strange payment in my statement,card_payment_not_recognised,card_payment_not_recognised,0.633614
+I purchased something in a foreign currency but the rate applied is wrong,card_payment_wrong_exchange_rate,card_payment_wrong_exchange_rate,0.544131
+"What do I do if an ATM ""stole"" my card?",card_swallowed,card_swallowed,0.215853

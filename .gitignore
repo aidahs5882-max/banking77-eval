@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# generated artefacts: keep the repo readable, not heavy
+data/*.db
+data/predictions.csv
+data/baseline_predictions.csv
+data/fake_predictions.csv
+data/baseline.db
+data/fake.db
+!data/baseline_predictions_sample.csv
+
+# keep the small committed sample
+!data/predictions_sample.csv
