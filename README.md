@@ -69,19 +69,30 @@ python -m pytest -q
 
 ### Decision-model adapter
 
-The Decision Model is deliberately not replaced with a guessed or synthetic
-implementation. Its existing inference source was not available during this
-build, so its score and throughput are **not measured**. When that source is
-available, expose its existing inference through a callable accepting
-`(text, labels)` and returning `(predicted_label, confidence)`; set
-`BANKING77_PREDICTOR=package.module:function` to that adapter:
+Select an adapter with `BANKING77_PREDICTOR=package.module:function`. The
+included nearest-centroid adapter encodes the training split with
+`nomic-ai/modernbert-embed-base`, caches its intent centroids in the ignored
+`data/centroids.npz`, and predicts by cosine similarity. Its first run builds
+the cache; remove it if the encoder or training data changes. The default
+softmax temperature is `0.05` and can be changed with
+`BANKING77_TEMPERATURE`.
 
 ```bash
-export BANKING77_PREDICTOR=your_existing_adapter:predict_one
+export BANKING77_PREDICTOR=src.adapters:nearest_centroid
+python tools/check_adapter.py
 python -m src.predict --limit 500
 python -m src.analyze data/predictions.csv \
   --db data/predictions.db --plot reports/decision_model_calibration.png
 ```
+
+The included alternatives are `src.adapters:zero_shot`, which uses
+`facebook/bart-large-mnli` without training data and is slow across all 77
+intents, and `src.adapters:finetuned`, which requires
+`BANKING77_MODEL` to point to a fine-tuned sequence-classification checkpoint.
+Zero-shot results answer a different question from the trained baseline and
+should be labelled accordingly. The model-backed adapters download their
+models on first use; the unit tests exercise the centroid maths without
+loading models.
 
 The runner rejects unknown intent labels and non-finite or out-of-range
 confidence values. Pass `--limit 0` only after the 500-example run completes.

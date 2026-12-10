@@ -15,3 +15,6 @@ data/fake.db
 
 # keep the small committed sample
 !data/predictions_sample.csv
+
+# rebuilt from the training split by the nearest-centroid adapter
+data/centroids.npz
